@@ -25,7 +25,10 @@ export class Product {
   @ApiProperty({ example: 4.8 })
   rating: number;
 
-  @ApiPropertyOptional({ example: 1, description: "Mahsulotni qo'shgan foydalanuvchi ID si" })
+  @ApiPropertyOptional({
+    example: 1,
+    description: "Mahsulotni qo'shgan foydalanuvchi ID si",
+  })
   sellerId?: number;
 
   @ApiProperty()

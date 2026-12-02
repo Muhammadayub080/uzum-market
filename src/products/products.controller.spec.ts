@@ -27,8 +27,14 @@ describe('ProductsController', () => {
     expect(controller.findOne(1).id).toBe(1);
   });
 
-  it("POST /products -> mahsulot yaratadi va sellerId ni tokendan oladi", () => {
-    const dto = { name: 'Test', description: 'desc', price: 1000, category: 'Test', stock: 1 };
+  it('POST /products -> mahsulot yaratadi va sellerId ni tokendan oladi', () => {
+    const dto = {
+      name: 'Test',
+      description: 'desc',
+      price: 1000,
+      category: 'Test',
+      stock: 1,
+    };
     const created = controller.create(dto, { user: { sub: 5 } });
     expect(created).toMatchObject({ ...dto, sellerId: 5 });
     expect(controller.findOne(created.id)).toBe(created);

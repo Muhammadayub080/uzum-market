@@ -11,7 +11,10 @@ export class AuthController {
 
   @Post('register')
   @ApiOperation({ summary: "Ro'yxatdan o'tish" })
-  @ApiResponse({ status: 201, description: 'Foydalanuvchi yaratildi, token qaytarildi' })
+  @ApiResponse({
+    status: 201,
+    description: 'Foydalanuvchi yaratildi, token qaytarildi',
+  })
   @ApiResponse({ status: 409, description: 'Email band' })
   register(@Body() dto: RegisterDto) {
     return this.authService.register(dto);

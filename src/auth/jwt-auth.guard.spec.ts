@@ -23,12 +23,14 @@ describe('JwtAuthGuard', () => {
   });
 
   it("token bo'lmasa 401", () => {
-    expect(() => guard.canActivate(contextWith().ctx)).toThrow(UnauthorizedException);
+    expect(() => guard.canActivate(contextWith().ctx)).toThrow(
+      UnauthorizedException,
+    );
   });
 
   it('yaroqsiz token bilan 401', () => {
-    expect(() => guard.canActivate(contextWith('Bearer abc.def.ghi').ctx)).toThrow(
-      UnauthorizedException,
-    );
+    expect(() =>
+      guard.canActivate(contextWith('Bearer abc.def.ghi').ctx),
+    ).toThrow(UnauthorizedException);
   });
 });

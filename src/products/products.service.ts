@@ -58,10 +58,17 @@ export class ProductsService {
       items = items.filter((p) => p.name.toLowerCase().includes(s));
     }
     if (category) {
-      items = items.filter((p) => p.category.toLowerCase() === category.toLowerCase());
+      items = items.filter(
+        (p) => p.category.toLowerCase() === category.toLowerCase(),
+      );
     }
     const start = (page - 1) * limit;
-    return { data: items.slice(start, start + limit), total: items.length, page, limit };
+    return {
+      data: items.slice(start, start + limit),
+      total: items.length,
+      page,
+      limit,
+    };
   }
 
   findOne(id: number): Product {

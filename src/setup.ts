@@ -5,12 +5,18 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 export function setupApp(app: INestApplication) {
   app.setGlobalPrefix('api');
   app.useGlobalPipes(
-    new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }),
+    new ValidationPipe({
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true,
+    }),
   );
 
   const config = new DocumentBuilder()
     .setTitle('Uzum Market API')
-    .setDescription("Uzum Market ga o'xshash server: Auth (Register/Login) va Products")
+    .setDescription(
+      "Uzum Market ga o'xshash server: Auth (Register/Login) va Products",
+    )
     .setVersion('1.0')
     .addBearerAuth()
     .build();

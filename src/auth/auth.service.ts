@@ -1,4 +1,8 @@
-import { ConflictException, Injectable, UnauthorizedException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 import { User } from '../users/user.entity';
@@ -20,7 +24,9 @@ export class AuthService {
 
   async register(dto: RegisterDto): Promise<AuthResponse> {
     if (this.usersService.findByEmail(dto.email)) {
-      throw new ConflictException('Bu email bilan foydalanuvchi allaqachon mavjud');
+      throw new ConflictException(
+        'Bu email bilan foydalanuvchi allaqachon mavjud',
+      );
     }
     const hash = await bcrypt.hash(dto.password, 10);
     const user = this.usersService.create({ ...dto, password: hash });
@@ -37,7 +43,10 @@ export class AuthService {
 
   private buildResponse(user: User): AuthResponse {
     const { password: _password, ...safeUser } = user;
-    const accessToken = this.jwtService.sign({ sub: user.id, email: user.email });
+    const accessToken = this.jwtService.sign({
+      sub: user.id,
+      email: user.email,
+    });
     return { accessToken, user: safeUser };
   }
 }

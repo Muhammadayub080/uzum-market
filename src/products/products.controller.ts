@@ -9,7 +9,12 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiOperation,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { CreateProductDto } from './dto/create-product.dto';
 import { QueryProductsDto } from './dto/query-products.dto';
@@ -22,7 +27,9 @@ export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
 
   @Get()
-  @ApiOperation({ summary: 'Barcha mahsulotlar (qidiruv, kategoriya, sahifalash)' })
+  @ApiOperation({
+    summary: 'Barcha mahsulotlar (qidiruv, kategoriya, sahifalash)',
+  })
   findAll(@Query() query: QueryProductsDto) {
     return this.productsService.findAll(query);
   }
@@ -41,7 +48,10 @@ export class ProductsController {
   @ApiOperation({ summary: "Yangi mahsulot qo'shish (token kerak)" })
   @ApiResponse({ status: 201, type: Product })
   @ApiResponse({ status: 401, description: "Token yo'q yoki yaroqsiz" })
-  create(@Body() dto: CreateProductDto, @Req() req: { user?: { sub: number } }) {
+  create(
+    @Body() dto: CreateProductDto,
+    @Req() req: { user?: { sub: number } },
+  ) {
     return this.productsService.create(dto, req.user?.sub);
   }
 }

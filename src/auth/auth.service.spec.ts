@@ -8,14 +8,21 @@ describe('AuthService', () => {
   let service: AuthService;
   let jwt: JwtService;
 
-  const dto = { fullName: 'Ali Valiyev', email: 'Ali@Uzum.uz', password: 'secret123' };
+  const dto = {
+    fullName: 'Ali Valiyev',
+    email: 'Ali@Uzum.uz',
+    password: 'secret123',
+  };
 
   beforeEach(async () => {
     const moduleRef = await Test.createTestingModule({
       providers: [
         AuthService,
         UsersService,
-        { provide: JwtService, useValue: new JwtService({ secret: 'test-secret' }) },
+        {
+          provide: JwtService,
+          useValue: new JwtService({ secret: 'test-secret' }),
+        },
       ],
     }).compile();
 
@@ -28,16 +35,23 @@ describe('AuthService', () => {
       const res = await service.register(dto);
 
       expect(res.accessToken).toEqual(expect.any(String));
-      expect(res.user).toMatchObject({ id: 1, fullName: 'Ali Valiyev', email: 'ali@uzum.uz' });
+      expect(res.user).toMatchObject({
+        id: 1,
+        fullName: 'Ali Valiyev',
+        email: 'ali@uzum.uz',
+      });
       expect(res.user).not.toHaveProperty('password');
-      expect(jwt.verify(res.accessToken)).toMatchObject({ sub: 1, email: 'ali@uzum.uz' });
+      expect(jwt.verify(res.accessToken)).toMatchObject({
+        sub: 1,
+        email: 'ali@uzum.uz',
+      });
     });
 
     it('band email bilan ConflictException tashlaydi', async () => {
       await service.register(dto);
-      await expect(service.register({ ...dto, email: 'ali@uzum.uz' })).rejects.toBeInstanceOf(
-        ConflictException,
-      );
+      await expect(
+        service.register({ ...dto, email: 'ali@uzum.uz' }),
+      ).rejects.toBeInstanceOf(ConflictException);
     });
   });
 
@@ -45,7 +59,10 @@ describe('AuthService', () => {
     beforeEach(() => service.register(dto));
 
     it("to'g'ri email/parol bilan token qaytaradi", async () => {
-      const res = await service.login({ email: 'ali@uzum.uz', password: 'secret123' });
+      const res = await service.login({
+        email: 'ali@uzum.uz',
+        password: 'secret123',
+      });
       expect(res.accessToken).toEqual(expect.any(String));
       expect(res.user.email).toBe('ali@uzum.uz');
     });

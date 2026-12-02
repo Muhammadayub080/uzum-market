@@ -19,7 +19,11 @@ describe('AuthController', () => {
   });
 
   it('register -> AuthService.register ni chaqiradi', async () => {
-    const dto = { fullName: 'Ali', email: 'ali@uzum.uz', password: 'secret123' };
+    const dto = {
+      fullName: 'Ali',
+      email: 'ali@uzum.uz',
+      password: 'secret123',
+    };
     const response = { accessToken: 'token', user: { id: 1 } };
     authService.register.mockResolvedValue(response);
 

@@ -3,7 +3,10 @@ import { Type } from 'class-transformer';
 import { IsInt, IsOptional, IsString, Max, Min } from 'class-validator';
 
 export class QueryProductsDto {
-  @ApiPropertyOptional({ description: "Nomi bo'yicha qidiruv", example: 'iphone' })
+  @ApiPropertyOptional({
+    description: "Nomi bo'yicha qidiruv",
+    example: 'iphone',
+  })
   @IsOptional()
   @IsString()
   search?: string;
